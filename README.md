@@ -96,7 +96,7 @@ flowchart LR
 ## Submission Checklist
 
 - [ ] Complete at least two or three tasks.
-- [ ] Upload source code to GitHub as `CodeAlpha_ProjectName`.
+- [ ] Upload source code to GitHub as `Cloud Computing`.
 - [ ] Share your internship status on LinkedIn and tag @CodeAlpha.
 - [ ] Post a video explanation on LinkedIn with the repository link.
 - [ ] Submit through the official submission form.
