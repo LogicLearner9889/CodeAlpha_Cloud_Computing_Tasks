@@ -103,4 +103,4 @@ flowchart LR
 
 ## Author
 
-Your Name | [GitHub](https://github.com/your-username) | [LinkedIn](https://linkedin.com/in/your-profile)
+Kartik Patra | [GitHub](https://github.com/LogicLearner9889) | [LinkedIn](https://linkedin.com/in/kartik-patra-2401a63a8)
