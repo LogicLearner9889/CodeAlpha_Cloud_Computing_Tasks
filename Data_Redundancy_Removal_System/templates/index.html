@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data Redundancy Removal System</title>
+<style>
+body{margin:0 auto;max-width:860px;padding:24px;font:16px/1.5 "Segoe UI",sans-serif;background:#eef3f4;color:#14303a}
+h1{font-family:Georgia,serif;border-bottom:6px double #14303a;padding-bottom:8px}
+input,button{font:inherit;padding:8px 10px;margin:4px 4px 4px 0;border:1px solid #6d8a93;border-radius:3px}
+button{background:#14303a;color:#fff;cursor:pointer}
+#message{min-height:24px;font-weight:600}
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;background:#fff}
+td,th{border-bottom:1px solid #cddadd;padding:8px;text-align:left}
+</style>
+</head>
+<body>
+<h1>Data Redundancy Removal System</h1>
+<input id="key" type="password" placeholder="API key (only if set)">
+<form id="add">
+<input name="name" placeholder="Full name" required maxlength="100">
+<input name="email" type="email" placeholder="Email" required>
+<input name="phone" placeholder="Phone" required>
+<button>Check and save</button>
+</form>
+<label>Import CSV (name,email,phone) <input id="file" type="file" accept=".csv"></label>
+<p id="message" role="status"></p>
+<p id="counts"></p>
+<h2>Waiting for review</h2><div class="scroll"><table id="reviews"></table></div>
+<h2>Verified records</h2><div class="scroll"><table id="records"></table></div>
+<script>
+const $ = s => document.querySelector(s);
+const say = t => $("#message").textContent = t;
+async function api(path, data) {
+  const headers = {"X-API-Key": $("#key").value, "Content-Type": "application/json"};
+  const res = await fetch(path, data ? {method: "POST", headers, body: JSON.stringify(data)} : {headers});
+  const out = await res.json().catch(() => ({error: "The server sent an unreadable reply."}));
+  if (!res.ok && !out.status) throw new Error(out.error);
+  return out;
+}
+function fill(id, rows, review) {
+  const table = $(id);
+  table.replaceChildren();
+  if (!rows.length) { table.insertRow().insertCell().textContent = "Nothing here yet."; return; }
+  for (const r of rows) {
+    const tr = table.insertRow();
+    for (const v of [r.name, r.email, r.phone]) tr.insertCell().textContent = v;
+    if (!review) continue;
+    tr.insertCell().textContent = r.reason;
+    const cell = tr.insertCell();
+    for (const [label, approve] of [["Keep as unique", true], ["Discard as duplicate", false]]) {
+      const b = document.createElement("button");
+      b.textContent = label;
+      b.onclick = () => run(async () => {
+        const out = await api("/api/reviews/" + r.id, {approve});
+        say("Marked as " + out.status.replace("_", " "));
+      });
+      cell.append(b);
+    }
+  }
+}
+async function refresh() {
+  const d = await api("/api/overview");
+  fill("#reviews", d.reviews, true);
+  fill("#records", d.records, false);
+  $("#counts").textContent = "Decisions so far: " +
+    (Object.entries(d.counts).map(([k, v]) => k.replace("_", " ") + " " + v).join(", ") || "none");
+}
+async function run(task) {
+  try { await task(); await refresh(); } catch (e) { say(e.message); }
+}
+$("#add").onsubmit = e => {
+  e.preventDefault();
+  run(async () => {
+    const out = await api("/api/records", Object.fromEntries(new FormData(e.target)));
+    say(out.status + ": " + out.reason);
+    if (out.status !== "redundant") e.target.reset();
+  });
+};
+$("#file").onchange = e => run(async () => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const out = await api("/api/import", {csv: await file.text()});
+  say(`Saved ${out.unique}, review ${out.review}, redundant ${out.redundant}, invalid ${out.errors.length}` +
+      (out.errors.length ? `. First problem, row ${out.errors[0].row}: ${out.errors[0].error}` : ""));
+  e.target.value = "";
+});
+$("#key").onchange = () => run(async () => say(""));
+run(async () => {});
+</script>
+</body>
+</html>

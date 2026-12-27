@@ -1,0 +1,70 @@
+[
+ [
+  "hello there",
+  "greeting"
+ ],
+ [
+  "what are your timings",
+  "hours"
+ ],
+ [
+  "is the store open sunday",
+  "hours"
+ ],
+ [
+  "how much is delivery",
+  "shipping"
+ ],
+ [
+  "when will the order reach me",
+  "shipping"
+ ],
+ [
+  "i want to return this",
+  "returns"
+ ],
+ [
+  "money refund please",
+  "returns"
+ ],
+ [
+  "can i pay with upi",
+  "payment"
+ ],
+ [
+  "cash on delivery?",
+  "payment"
+ ],
+ [
+  "where's my order",
+  "track"
+ ],
+ [
+  "i want to talk to a person",
+  "contact"
+ ],
+ [
+  "thank you so much",
+  "thanks"
+ ],
+ [
+  "ok bye",
+  "bye"
+ ],
+ [
+  "paymnt methods",
+  "payment"
+ ],
+ [
+  "who won the cricket match",
+  null
+ ],
+ [
+  "tell me a joke",
+  null
+ ],
+ [
+  "asdfgh qwerty",
+  null
+ ]
+]

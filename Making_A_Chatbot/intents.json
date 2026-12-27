@@ -1,0 +1,104 @@
+[
+  {
+    "name": "greeting",
+    "patterns": [
+      "hi",
+      "hello",
+      "hey there",
+      "good morning",
+      "good evening",
+      "namaste"
+    ],
+    "answer": "Hello. How can I help you today?"
+  },
+  {
+    "name": "hours",
+    "patterns": [
+      "opening hours",
+      "what time do you open",
+      "when do you close",
+      "are you open on sunday",
+      "working hours",
+      "shop timings"
+    ],
+    "answer": "We are open Monday to Saturday, 9 am to 7 pm."
+  },
+  {
+    "name": "shipping",
+    "patterns": [
+      "delivery time",
+      "how long does shipping take",
+      "when will my order arrive",
+      "shipping charges",
+      "do you deliver to my city",
+      "delivery cost"
+    ],
+    "answer": "Delivery takes 3 to 5 working days. It is free on orders above Rs 999, otherwise Rs 60."
+  },
+  {
+    "name": "returns",
+    "patterns": [
+      "return policy",
+      "how do i return a product",
+      "can i exchange an item",
+      "refund my money",
+      "i want a refund",
+      "item is damaged"
+    ],
+    "answer": "You can return unused items within 7 days. Refunds reach you within 5 working days."
+  },
+  {
+    "name": "payment",
+    "patterns": [
+      "payment methods",
+      "do you accept upi",
+      "can i pay by card",
+      "is cash on delivery available",
+      "how can i pay",
+      "net banking"
+    ],
+    "answer": "We accept UPI, debit and credit cards, net banking and cash on delivery."
+  },
+  {
+    "name": "track",
+    "patterns": [
+      "track my order",
+      "where is my order",
+      "order status",
+      "where is my parcel",
+      "check my package"
+    ],
+    "answer": "Open My Orders in your account and choose Track."
+  },
+  {
+    "name": "contact",
+    "patterns": [
+      "contact support",
+      "talk to a human",
+      "customer care number",
+      "email address",
+      "i need help from a person"
+    ],
+    "answer": "Email support@example.com and our team will reply within one working day."
+  },
+  {
+    "name": "thanks",
+    "patterns": [
+      "thank you",
+      "thanks a lot",
+      "thanks",
+      "that was helpful"
+    ],
+    "answer": "You are welcome."
+  },
+  {
+    "name": "bye",
+    "patterns": [
+      "bye",
+      "goodbye",
+      "see you later",
+      "exit"
+    ],
+    "answer": "Goodbye. Have a good day."
+  }
+]

@@ -1,0 +1,6 @@
+body{max-width:640px;margin:0 auto;padding:24px;font:16px/1.5 "Segoe UI",sans-serif;background:#fdf8e8;color:#23201a}
+h1{font-family:Georgia,serif;background:#f0b400;padding:12px 16px;border-bottom:8px solid #23201a}
+input,button{font:inherit;padding:8px;margin:4px 0;border:1px solid #23201a;border-radius:3px}
+input{width:100%;box-sizing:border-box}
+button{background:#23201a;color:#fff;cursor:pointer}
+article{background:#fff;border:2px dashed #23201a;padding:12px;margin:8px 0;overflow-wrap:anywhere}
